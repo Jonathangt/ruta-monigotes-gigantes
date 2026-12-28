@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ruta de monigotes gigantes</title>
-<meta name="claude:search" content="Guía de la ruta de los monigotes gigantes de Guayaquil: 11 paradas con dirección, coordenadas y botones para abrir cada una en Google Maps o Waze. Se puede copiar la coordenada, marcar las paradas visitadas y abrir la ruta por tramos. Un planificador reordena las paradas pendientes para caminar lo menos posible desde donde está cada persona. Página colorida con un año viejo ilustrado y un croquis del recorrido.">
+<meta name="description" content="Guía de la ruta de los monigotes gigantes de Guayaquil: 11 paradas con dirección, coordenadas y botones para abrir cada una en Google Maps o Waze. Se puede copiar la coordenada, marcar las paradas visitadas y abrir la ruta por tramos. Un planificador reordena las paradas pendientes para caminar lo menos posible desde donde está cada persona. Página colorida con un año viejo ilustrado y un croquis del recorrido.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lilita+One&display=swap">
 <style>
 :root{color-scheme:light dark;--sky:light-dark(#ffc529,#4a1238);--bg:light-dark(#fff,#210a1b);--ink:light-dark(#2a0d20,#fff1e2);--soft:light-dark(#6a4a5e,#d3b3c6);--line:light-dark(#e6d8e0,#54304a);--blue:light-dark(#1450c8,#123c96);--red:#d92332;--street:light-dark(#3b2a4a,#150611)}
@@ -135,8 +135,7 @@ $("f").onsubmit=e=>{e.preventDefault();let t=$("at").value;try{t=decodeURICompon
 const m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/(-?\d{1,2}\.\d+)[,\s]+(-?\d{1,3}\.\d+)/);
 if(!m||Math.abs(m[1])>90||Math.abs(m[2])>180){$("msg").textContent="No encontré coordenadas ahí. Pega dos números como -2.1940, -79.9120. Los enlaces cortos de Google Maps no sirven.";return}$("near").value="";plan([+m[1],+m[2]])};
 $("undo").onclick=()=>{me=null;ord=S.map((_,i)=>i);$("near").value="";$("msg").textContent="";save();show()};
-// Dentro de Claude el marco bloquea el GPS; en un hosting propio con https sí funciona.
+// El GPS solo funciona con https y fuera de un marco (iframe).
 if(self===top&&isSecureContext&&navigator.geolocation){$("gps").hidden=false;$("gps").onclick=()=>{$("msg").textContent="Buscando tu ubicación…";navigator.geolocation.getCurrentPosition(p=>{$("near").value="";plan([p.coords.latitude,p.coords.longitude])},e=>{$("msg").textContent=e.code==1?"No diste permiso de ubicación. Actívalo en el navegador o elige una parada cercana.":"No pude obtener tu ubicación. Intenta otra vez o elige una parada cercana."},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}}
-const hot=self.claude?.hot;hot?.snapshot?.(()=>({at:$("at").value}));hot?.ready?.(d=>{if(d?.at&&!$("at").value)$("at").value=d.at});
 show();
 }</script></body></html>
