@@ -2,13 +2,13 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ruta de monigotes gigantes</title>
-<meta name="description" content="Guía de la ruta de los monigotes gigantes de Guayaquil: 11 paradas con dirección, coordenadas y botones para abrir cada una en Google Maps o Waze. Se puede copiar la coordenada, marcar las paradas visitadas y abrir la ruta por tramos. Un planificador reordena las paradas pendientes para caminar lo menos posible desde donde está cada persona. Página colorida con un año viejo ilustrado y un croquis del recorrido.">
+<meta name="description" content="Guía de la ruta de los monigotes gigantes de Guayaquil, hasta el 16 de enero de 2027: 12 paradas con dirección, coordenadas y botones para abrir cada una en Google Maps o Waze. Se puede copiar la coordenada, marcar las paradas visitadas y abrir la ruta por tramos. Un planificador reordena las paradas pendientes para caminar lo menos posible desde donde está cada persona. Página colorida con un año viejo ilustrado y un croquis del recorrido.">
 <link rel="canonical" href="https://rutas-monigotes-gigantes-gye.netlify.app/">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_EC">
 <meta property="og:url" content="https://rutas-monigotes-gigantes-gye.netlify.app/">
 <meta property="og:title" content="Ruta de los monigotes gigantes de Guayaquil">
-<meta property="og:description" content="11 paradas con Google Maps, Waze y un planificador desde donde estés.">
-<meta property="og:image" content="https://rutas-monigotes-gigantes-gye.netlify.app/img/compartir.jpg"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:description" content="Hasta el 16 de enero de 2027. 12 paradas con Google Maps, Waze y un planificador desde donde estés.">
+<meta property="og:image" content="https://rutas-monigotes-gigantes-gye.netlify.app/img/compartir-2.jpg"><meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un monigote gigante con sombrero y banda 2026 junto a las casas del barrio">
 <meta name="twitter:card" content="summary_large_image">
@@ -88,7 +88,7 @@ footer{background:var(--street);color:#fff;padding-block:26px}
 <div id="bar" hidden><div class="in"><div id="bt"></div><div id="bb"></div></div></div>
 <header class="hero"><div class="in"><div>
 <h1>Ruta de los monigotes gigantes</h1>
-<p>11 paradas en Guayaquil. Toca Google Maps o Waze en cada una y te lleva directo.</p>
+<p><strong>Hasta el 16 de enero de 2027.</strong> 12 paradas en Guayaquil. Toca Google Maps o Waze en cada una y te lleva directo.</p>
 <div class="cta"><a class="b r" href="#planificar">Planificar mi ruta</a><a class="b o" href="#paradas">Ver las paradas</a><button class="b o share" style="background:none;color:inherit">Compartir</button></div></div>
 <svg viewBox="0 0 640 540" role="img" aria-label="Un año viejo gigante de papel, con sombrero y banda, más alto que las casas de la calle">
 <defs><linearGradient id="k" x2="1"><stop stop-color="#ffd2a1"/><stop offset="1" stop-color="#f0a070"/></linearGradient><clipPath id="c"><path d="M212 246q108-46 216 0l22 164H190z"/></clipPath></defs>
@@ -121,20 +121,22 @@ footer{background:var(--street);color:#fff;padding-block:26px}
 <form id="f"><label for="at">O pega tu ubicación</label><div><input id="at" autocomplete="off" placeholder="-2.1940, -79.9120"><button class="b y">Planificar</button></div><small>En <a href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps</a>, mantén presionado tu punto azul y copia las coordenadas.</small></form></div>
 <p id="msg" role="status"></p><button class="b" id="undo" hidden>Volver al orden original</button></div></section>
 <section class="blue"><div class="in"><h2>El recorrido</h2>
-<div id="real" role="region" aria-label="Mapa de calles con las 11 paradas"></div>
-<svg id="map" hidden role="group" aria-label="Croquis del recorrido con las 11 paradas"></svg>
-<p id="hint"></p>
+<div id="real" role="region" aria-label="Mapa de calles con las 12 paradas"></div>
+<svg id="map" hidden role="group" aria-label="Croquis del recorrido con las 12 paradas"></svg>
+<p id="hint"></p><button class="b" id="all" style="background:none;color:#fff;border-color:#fff;margin-top:10px">Ver también Aliens, a 1,5 km</button>
 <div class="mode"><p>Abre la ruta por tramos en Google Maps. Cada uno sale desde donde estés.</p><button class="b" id="walk" aria-pressed="true">A pie</button><button class="b" id="car" aria-pressed="false">En carro</button></div>
 <div class="legs" id="legs"></div></div></section>
-<section id="paradas"><div class="in"><div class="top"><h2>Las 11 paradas</h2><p id="count" aria-live="polite"></p></div><ol id="list"></ol></div></section>
+<section id="paradas"><div class="in"><div class="top"><h2>Las 12 paradas</h2><p id="count" aria-live="polite"></p></div><ol id="list"></ol></div></section>
 <footer><div class="in">Puede haber calles cerradas por la gente. Si vas en carro, parquea cerca y sigue a pie.<p id="off" hidden>Guardada en este teléfono: la lista, el croquis y el planificador abren sin internet. Google Maps y Waze sí necesitan señal.</p>
 <div class="cta"><a class="b" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="b share" style="background:none;color:#fff">Compartir</button></div></div></footer>
 <script src="/vendor/leaflet.js"></script>
 <script>{
-const S=[["Jurassic World","Décima y Ayacucho","-2.193915","-79.907433",0,-1],["Avengers: Doomsday","Capitán Nájera y la 15","-2.194683","-79.912043",1,0],["Carlitos (Rugrats)","Febres Cordero, entre la 15 y la 16","-2.195449","-79.912760",0,1],["Castillo Koopa","20 y Capitán Nájera","-2.193653","-79.916025",0,-1],["El Coyote y el Correcaminos, Scary Movie","Capitán Nájera y la 16","-2.194450","-79.912924",-.75,.75],["Roblox","La 16, entre Capitán Nájera y Medardo Ángel Silva","-2.194081","-79.912821",-1,0],["American Gothic, Orko y Gollum","Medardo Ángel Silva, entre la 15 y la 16","-2.193835","-79.912267",1,0],["Street Fighter y Tasmania","16 y Huancavilca","-2.193419","-79.912633",-1,0],["Yoshi, Toy Story 5 y Cocardo","Ayacucho y la 16","-2.192821","-79.912467",1,0],["Jorgito el Guayaco","Pedro Pablo Gómez y la 16","-2.192147","-79.912265",-1,0],["Avatar, Ghost Rider y Wall-E","15 y Alcedo","-2.191650","-79.911138",1,0]];
+const S=[["Jurassic World y Encebollado Guayaco","Décima y Ayacucho","-2.193915","-79.907433",0,-1],["Avengers: Doomsday","Capitán Nájera y la 15","-2.194683","-79.912043",1,0],["Carlitos (Rugrats)","Febres Cordero, entre la 15 y la 16","-2.195449","-79.912760",0,1],["Castillo Koopa","20 y Capitán Nájera","-2.193653","-79.916025",0,-1],["El Coyote y el Correcaminos, Scary Movie","Capitán Nájera y la 16","-2.194450","-79.912924",-.75,.75],["Roblox","La 16, entre Capitán Nájera y Medardo Ángel Silva","-2.194081","-79.912821",-1,0],["American Gothic, Orko y Gollum","Medardo Ángel Silva, entre la 15 y la 16","-2.193835","-79.912267",1,0],["Street Fighter y Tasmania","16 y Huancavilca","-2.193419","-79.912633",-1,0],["Yoshi, Toy Story 5 y Cocardo","Ayacucho y la 16","-2.192821","-79.912467",1,0],["Jorgito el Guayaco","Pedro Pablo Gómez y la 16","-2.192147","-79.912265",-1,0],["Avatar, Ghost Rider y Wall-E","15 y Alcedo","-2.191650","-79.911138",1,0],["Aliens","Argentina y Tulcán","-2.205010","-79.900100",-1,0,"Fuera de la ruta oficial. Queda a 1,5 km de Jurassic World: mejor en carro."]];
+// Orden inicial, el de la ruta oficial. No cambies el orden de S: las visitas guardadas dependen de él.
+const BASE=[0,10,9,8,7,6,1,2,4,5,3,11],X1=11;
 const $=i=>document.getElementById(i),ll=s=>s[2]+","+s[3],G="https://www.google.com/maps/dir/?api=1&destination=",T='target="_blank" rel="noopener"';
 const pin='<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 1a6.5 6.5 0 0 0-6.5 6.5C3.500 12 10 19 10 19s6.500-7 6.500-11.500A6.500 6.500 0 0 0 10 1zm0 4a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg>',arr='<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M18 2 2 9l7 2 2 7z"/></svg>';
-let seen=[],mode="walking",ord=S.map((_,i)=>i),me=null,live=null;
+let seen=[],mode="walking",ord=[...BASE],me=null,live=null;
 try{const v=JSON.parse(localStorage.getItem("monigotes-vistos"));if(Array.isArray(v))seen=v;const q=JSON.parse(localStorage.getItem("monigotes-plan"));if(q&&Array.isArray(q.ord)&&S.every((_,i)=>q.ord.includes(i))&&q.ord.length==S.length&&q.me?.every(Number.isFinite)){ord=q.ord;me=q.me}}catch(e){}
 const P=S.map(s=>[+s[2],+s[3]]),dist=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos(a[0]*Math.PI/180))*111.2,left=()=>ord.filter(i=>!seen.includes(i+1));
 const len=(from,o)=>o.reduce((t,i,k)=>t+dist(k?P[o[k-1]]:from,P[i]),0),km=d=>d<1?Math.round(d*100)*10+" m":d.toLocaleString("es-EC",{maximumFractionDigits:1})+" km";
@@ -142,22 +144,23 @@ const len=(from,o)=>o.reduce((t,i,k)=>t+dist(k?P[o[k-1]]:from,P[i]),0),km=d=>d<1
 const best=(from,ids)=>{const n=ids.length,D=Array.from({length:1<<n},()=>Array(n).fill(null));ids.forEach((a,i)=>D[1<<i][i]=[dist(from,P[a]),-1]);
 for(let m=1;m<1<<n;m++)for(let i=0;i<n;i++){const c=D[m][i];if(c)for(let j=0;j<n;j++)if(!(m>>j&1)){const t=c[0]+dist(P[ids[i]],P[ids[j]]),x=D[m|1<<j];if(!x[j]||t<x[j][0])x[j]=[t,i]}}
 let m=(1<<n)-1,i=0;D[m].forEach((c,j)=>{if(c[0]<D[m][i][0])i=j});const o=[];while(i>=0){o.unshift(ids[i]);const q=D[m][i][1];m^=1<<i;i=q}return o};
-const list=()=>{$("list").innerHTML=ord.map((i,k)=>{const s=S[i];return`<li id="p${i+1}"><div class="n">${k+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p><div class="go"><a class="b g" ${T} href="${G+encodeURIComponent(ll(s))}" aria-label="Google Maps: ${s[0]}">${pin}Google Maps</a><a class="b w" ${T} href="https://waze.com/ul?ll=${encodeURIComponent(ll(s))}&navigate=yes" aria-label="Waze: ${s[0]}">${arr}Waze</a></div><div class="x"><button data-c="${i}" aria-label="Copiar coordenadas ${ll(s)}">Copiar ${s[2]}, ${s[3]}</button><button data-v="${i}"></button></div></div></li>`}).join("")};
+const list=()=>{$("list").innerHTML=ord.map((i,k)=>{const s=S[i];return`<li id="p${i+1}"><div class="n">${k+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p>${s[6]?`<p>${s[6]}</p>`:""}<div class="go"><a class="b g" ${T} href="${G+encodeURIComponent(ll(s))}" aria-label="Google Maps: ${s[0]}">${pin}Google Maps</a><a class="b w" ${T} href="https://waze.com/ul?ll=${encodeURIComponent(ll(s))}&navigate=yes" aria-label="Waze: ${s[0]}">${arr}Waze</a></div><div class="x"><button data-c="${i}" aria-label="Copiar coordenadas ${ll(s)}">Copiar ${s[2]}, ${s[3]}</button><button data-v="${i}"></button></div></div></li>`}).join("")};
 const marks=()=>{S.forEach((_,i)=>{const on=seen.includes(i+1);$("p"+(i+1)).classList.toggle("seen",on);const b=document.querySelector(`[data-v="${i}"]`);b.textContent=on?"Visitado, deshacer":"Marcar visitado"});$("count").textContent=`${seen.length} de ${S.length} visitadas`};
-const legs=()=>{const L=left(),g=[];for(let i=0;i<L.length;i+=4)g.push(L.slice(i,i+4));$("legs").innerHTML=g.map((q,i)=>{const e=q[q.length-1],w=q.slice(0,-1).map(j=>ll(S[j])).join("|"),n=q.map(j=>ord.indexOf(j)+1),z=n.pop();return`<a class="b" ${T} href="${G+encodeURIComponent(ll(S[e]))}${w?"&waypoints="+encodeURIComponent(w):""}&travelmode=${mode}">Tramo ${i+1}: ${n.length?`paradas ${n.join(", ")} y ${z}`:`parada ${z}`}<span>Termina en ${S[e][0]}</span></a>`}).join("")||"<p>Ya visitaste todas las paradas.</p>";$("walk").setAttribute("aria-pressed",mode=="walking");$("car").setAttribute("aria-pressed",mode=="driving")};
+const legs=()=>{const L=left(),g=[];L.forEach((i,k)=>{const q=g[g.length-1];if(!q||q.length==4||i==X1||L[k-1]==X1)g.push([i]);else q.push(i)});$("legs").innerHTML=g.map((q,i)=>{const e=q[q.length-1],w=q.slice(0,-1).map(j=>ll(S[j])).join("|"),n=q.map(j=>ord.indexOf(j)+1),z=n.pop();return`<a class="b" ${T} href="${G+encodeURIComponent(ll(S[e]))}${w?"&waypoints="+encodeURIComponent(w):""}&travelmode=${mode}">Tramo ${i+1}: ${n.length?`paradas ${n.join(", ")} y ${z}`:`parada ${z}`}<span>Termina en ${S[e][0]}</span></a>`}).join("")||"<p>Ya visitaste todas las paradas.</p>";$("walk").setAttribute("aria-pressed",mode=="walking");$("car").setAttribute("aria-pressed",mode=="driving")};
 $("walk").onclick=()=>{mode="walking";legs();next()};$("car").onclick=()=>{mode="driving";legs();next()};
 const toggle=n=>{seen=seen.includes(n)?seen.filter(x=>x!=n):[...seen,n];try{localStorage.setItem("monigotes-vistos",JSON.stringify(seen))}catch(e){}marks();legs();paint()};
 $("list").onclick=async e=>{const b=e.target.closest("button");if(!b)return;
 if(b.dataset.v){toggle(+b.dataset.v+1)}
 else{const s=S[b.dataset.c],t=s[2]+", "+s[3];try{await navigator.clipboard.writeText(t);b.textContent="Coordenadas copiadas";setTimeout(()=>b.textContent="Copiar "+t,1600)}catch(e){getSelection().selectAllChildren(b)}}};
-const draw=()=>{const m=$("map"),W=m.clientWidth,at=live||me;if(!W)return;const p=26,k=(W-2*p)/(.008592*111.2e3),H=.0038*111.2e3*k+100,X=s=>p+(+s[3]+79.916025)*111.2e3*k,Y=s=>42+(-2.19165-s[2])*111.2e3*k,r=W<600?11:16,o=r+8,bar=200*k,vis=at&&at[0]<-2.1913&&at[0]>-2.1959&&at[1]>-79.9163&&at[1]<-79.9072;
+const draw=()=>{const m=$("map"),W=m.clientWidth,at=live||me;if(!W)return;const p=26,k=(W-2*p)/(.008592*111.2e3),H=.0038*111.2e3*k+100,X=s=>s==S[X1]?W-p:p+(+s[3]+79.916025)*111.2e3*k,Y=s=>s==S[X1]?H-66:42+(-2.19165-s[2])*111.2e3*k,r=W<600?11:16,o=r+8,bar=200*k,vis=at&&at[0]<-2.1913&&at[0]>-2.1959&&at[1]>-79.9163&&at[1]<-79.9072;
 m.setAttribute("viewBox",`0 0 ${W} ${H}`);m.style.height=H+"px";
-m.innerHTML=`<polyline points="${[...(vis?[[0,0,...at]]:[]),...(at?left():ord).map(i=>S[i])].map(s=>X(s)+","+Y(s)).join(" ")}" fill="none" stroke="#ffc529" stroke-width="${W<600?3:5}" stroke-linejoin="round" stroke-dasharray="2 8" stroke-linecap="round"/>`+ord.map((i,n)=>{const s=S[i],x=X(s),y=Y(s),a=x+s[4]*o,b=y+s[5]*o;return`<a href="#p${i+1}" aria-label="Parada ${n+1}: ${s[0]}" opacity="${seen.includes(i+1)?.45:1}"><circle cx="${x}" cy="${y}" r="4" fill="#fff"/><circle cx="${a}" cy="${b}" r="${r}" fill="#fff"/><text x="${a}" y="${b+5.500}" fill="#2a0d20">${n+1}</text></a>`}).join("")+(vis?`<circle cx="${X([0,0,...at])}" cy="${Y([0,0,...at])}" r="8" fill="#d92332" stroke="#fff" stroke-width="3"/><text class="s" x="${X([0,0,...at])}" y="${Y([0,0,...at])+24}">Tú</text>`:"")+`<path d="M${W-p-bar} ${H-14}h${bar}" stroke="#fff" stroke-width="3"/><text class="s" x="${W-p-bar/2}" y="${H-22}">200 m</text><path d="M${p} 34l7-20 7 20-7-5z" fill="#fff"/><text class="s" x="${p+24}" y="30">N</text>`};
+m.innerHTML=`<polyline points="${[...(vis?[[0,0,...at]]:[]),...(at?left():ord).map(i=>S[i])].map(s=>X(s)+","+Y(s)).join(" ")}" fill="none" stroke="#ffc529" stroke-width="${W<600?3:5}" stroke-linejoin="round" stroke-dasharray="2 8" stroke-linecap="round"/>`+ord.map((i,n)=>{const s=S[i],x=X(s),y=Y(s),a=x+s[4]*o,b=y+s[5]*o;return`<a href="#p${i+1}" aria-label="Parada ${n+1}: ${s[0]}" opacity="${seen.includes(i+1)?.45:1}"><circle cx="${x}" cy="${y}" r="4" fill="#fff"/><circle cx="${a}" cy="${b}" r="${r}" fill="#fff"/><text x="${a}" y="${b+5.500}" fill="#2a0d20">${n+1}</text></a>`}).join("")+(vis?`<circle cx="${X([0,0,...at])}" cy="${Y([0,0,...at])}" r="8" fill="#d92332" stroke="#fff" stroke-width="3"/><text class="s" x="${X([0,0,...at])}" y="${Y([0,0,...at])+24}">Tú</text>`:"")+`<path d="M${W-p-bar} ${H-14}h${bar}" stroke="#fff" stroke-width="3"/><text class="s" x="${W-p-bar/2}" y="${H-22}">200 m</text><text class="s" x="${W-p+12}" y="${H-46}" style="text-anchor:end">a 1,5 km ↘</text><path d="M${p} 34l7-20 7 20-7-5z" fill="#fff"/><text class="s" x="${p+24}" y="30">N</text>`};
 // Mapa de calles. Si no hay señal, se muestra el croquis.
-let map,lay,line,meM,got=0,bad=false;
-const fit=()=>map.fitBounds(P,{padding:[34,34]});
+let map,lay,line,meM,got=0,bad=false,all=false;
+const fit=()=>map.fitBounds(all?P:P.slice(0,X1),{padding:[34,34]});
 const swap=()=>{const on=!!map&&navigator.onLine&&!bad,was=!$("real").hidden;$("real").hidden=!on;$("map").toggleAttribute("hidden",on);
 $("hint").textContent=on?(L.Browser.mobile?"Usa dos dedos para mover y acercar el mapa. ":"")+"La línea marca el orden de las paradas, no las calles.":"Sin señal para el mapa de calles. Este croquis funciona sin internet.";
+$("all").hidden=!on;
 if(on&&!was){map.invalidateSize();fit()}if(!on)draw()};
 if(self.L){map=L.map("real",{zoomSnap:.25,scrollWheelZoom:false,dragging:!L.Browser.mobile,maxZoom:19});map.attributionControl.setPrefix(false);fit();
 const tl=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
@@ -165,14 +168,15 @@ tl.on("tileload",()=>{got++;if(bad){bad=false;swap()}}).on("tileerror",()=>{if(!
 setTimeout(()=>{if(!got&&!bad){bad=true;swap()}},10000);
 line=L.polyline([],{color:"#d92332",weight:4,dashArray:"2 9"}).addTo(map);lay=L.layerGroup().addTo(map);
 addEventListener("online",()=>{bad=false;got=0;swap();tl.redraw()});addEventListener("offline",swap)}
+$("all").onclick=()=>{all=!all;$("all").textContent=all?"Acercar a las 11 de la ruta":"Ver también Aliens, a 1,5 km";fit()};
 const go=s=>`<a class="b g" ${T} href="${G+encodeURIComponent(ll(s))}&travelmode=${mode}">Maps</a><a class="b w" ${T} href="https://waze.com/ul?ll=${encodeURIComponent(ll(s))}&navigate=yes">Waze</a>`;
 const you=()=>{if(!map)return;const at=live||me,L1=left().map(i=>P[i]);line.setLatLngs(at&&L1.length&&dist(at,P[0])<5?[at,...L1]:L1);
 if(!at){meM?.remove();meM=null}else if(meM)meM.setLatLng(at);else meM=L.marker(at,{icon:L.divIcon({className:"yo",iconSize:[18,18]}),title:"Tú",zIndexOffset:-500,interactive:false}).addTo(map)};
-const pins=()=>{if(!map)return;lay.clearLayers();const nx=left()[0];ord.forEach((i,n)=>{const s=S[i];L.marker(P[i],{title:s[0],alt:`Parada ${n+1}: ${s[0]}`,zIndexOffset:i==nx?900:0,icon:L.divIcon({className:"pt"+(seen.includes(i+1)?" ok":i==nx?" next":""),iconSize:[0,0],html:`<i></i><b style="left:${s[4]*20-14}px;top:${s[5]*20-14}px">${n+1}</b>`})}).bindPopup(()=>`<strong>${s[0]}</strong>${s[1]}<div class="go">${go(s)}</div>`,{minWidth:210}).addTo(lay)})};
+const pins=()=>{if(!map)return;lay.clearLayers();const nx=left()[0];ord.forEach((i,n)=>{const s=S[i];L.marker(P[i],{title:s[0],alt:`Parada ${n+1}: ${s[0]}`,zIndexOffset:i==nx?900:0,icon:L.divIcon({className:"pt"+(seen.includes(i+1)?" ok":i==nx?" next":""),iconSize:[0,0],html:`<i></i><b style="left:${s[4]*20-14}px;top:${s[5]*20-14}px">${n+1}</b>`})}).bindPopup(()=>`<strong>${s[0]}</strong>${s[1]}${s[6]?"<br>"+s[6]:""}<div class="go">${go(s)}</div>`,{minWidth:210}).addTo(lay)})};
 // Barra de la siguiente parada
 const info=()=>{const i=left()[0];if(i==null)return;const d=live&&dist(live,P[i]);$("bd").textContent=(d==null||d===false?"":d<.03?"Ya estás aquí. ":"A "+km(d)+". ")+S[i][1]};
 const next=()=>{const i=left()[0],s=S[i];
-$("bt").innerHTML=s?`<strong>Siguiente: ${s[0]}</strong><span id="bd"></span>`:"<strong>¡Recorrido completo!</strong><span>Visitaste las 11 paradas.</span>";
+$("bt").innerHTML=s?`<strong>Siguiente: ${s[0]}</strong><span id="bd"></span>`:"<strong>¡Recorrido completo!</strong><span>Visitaste las 12 paradas.</span>";
 $("bb").innerHTML=(s?go(s)+`<button class="b y" data-n="${i+1}">Ya llegué</button>`:"")+(seen.length?`<button class="b" id="bu" data-n="${seen[seen.length-1]}" aria-label="Deshacer la última visita">Deshacer</button>`:"");info()};
 $("bb").onclick=e=>{const b=e.target.closest("[data-n]");if(b)toggle(+b.dataset.n)};
 const paint=()=>{draw();pins();you();next()};
@@ -183,21 +187,21 @@ $("flags").innerHTML=[[30,257],[66,267],[102,273],[520,240],[556,234],[592,227]]
 $("people").innerHTML=[[60,1],[92,.8],[128,1],[466,.8],[500,1],[566,1],[596,.75]].map(([x,h],i)=>`<g transform="translate(${x} 524) scale(${h})"><path fill="#1a0a18" d="M-8-26h7v26h-7zM1-26h7v26H1z"/><path fill="${C[(i+1)%5]}" d="M-11-52q11-7 22 0l-1 30h-20z"/><circle cy="-63" r="9" fill="${i%2?"#8a4b2c":"#c47d50"}"/><path fill="#2a0d20" d="M-10-63a10 10 0 0 1 20 0q-10-6-20 0z"/></g>`).join("");
 const show=()=>{list();marks();legs();paint();$("undo").hidden=!me};
 const save=()=>{try{me?localStorage.setItem("monigotes-plan",JSON.stringify({ord,me})):localStorage.removeItem("monigotes-plan")}catch(e){}};
-const plan=(pt)=>{const L=S.map((_,i)=>i).filter(i=>!seen.includes(i+1));if(!L.length){$("msg").textContent="Ya visitaste todas las paradas.";return}
+const plan=(pt)=>{const L=BASE.filter(i=>!seen.includes(i+1));if(!L.length){$("msg").textContent="Ya visitaste todas las paradas.";return}
 const o=best(pt,L),d=len(pt,o),was=len(pt,L);me=pt;ord=[...seen.map(n=>n-1).filter(i=>S[i]),...o];save();show();
 $("msg").textContent=`Ruta lista. Empieza en ${S[o[0]][0]}, a ${km(dist(pt,P[o[0]]))}. En total ${km(d)} en línea recta${was-d>.05?`, frente a ${km(was)} en el orden original`:""}.`};
-$("near").insertAdjacentHTML("beforeend",S.map((s,i)=>`<option value="${i}">${s[0]} (${s[1]})</option>`).join(""));
+$("near").insertAdjacentHTML("beforeend",BASE.map(i=>`<option value="${i}">${S[i][0]} (${S[i][1]})</option>`).join(""));
 $("near").onchange=e=>{if(e.target.value!=="")$("at").value="",plan(P[e.target.value])};
 $("f").onsubmit=e=>{e.preventDefault();let t=$("at").value;try{t=decodeURIComponent(t)}catch(e){}
 const m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/(-?\d{1,2}\.\d+)[,\s]+(-?\d{1,3}\.\d+)/);
 if(!m||Math.abs(m[1])>90||Math.abs(m[2])>180){$("msg").textContent="No encontré coordenadas ahí. Pega dos números como -2.1940, -79.9120. Los enlaces cortos de Google Maps no sirven.";return}$("near").value="";plan([+m[1],+m[2]])};
-$("undo").onclick=()=>{me=null;ord=S.map((_,i)=>i);$("near").value="";$("msg").textContent="";save();show()};
+$("undo").onclick=()=>{me=null;ord=[...BASE];$("near").value="";$("msg").textContent="";save();show()};
 // El GPS solo funciona con https y fuera de un marco (iframe).
 if(self===top&&isSecureContext&&navigator.geolocation){$("gps").hidden=false;
 let w=null;const watch=()=>{if(w==null)w=navigator.geolocation.watchPosition(p=>{live=[p.coords.latitude,p.coords.longitude];you();info();draw()},()=>{},{enableHighAccuracy:true,maximumAge:5000})};
 try{if(localStorage.getItem("monigotes-gps"))navigator.permissions?.query({name:"geolocation"}).then(p=>{if(p.state=="granted")watch()}).catch(()=>{})}catch(e){}
 $("gps").onclick=()=>{$("msg").textContent="Buscando tu ubicación…";navigator.geolocation.getCurrentPosition(p=>{$("near").value="";live=[p.coords.latitude,p.coords.longitude];plan(live);watch();try{localStorage.setItem("monigotes-gps","1")}catch(e){}},e=>{$("msg").textContent=e.code==1?"No diste permiso de ubicación. Actívalo en el navegador o elige una parada cercana.":"No pude obtener tu ubicación. Intenta otra vez o elige una parada cercana."},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}}
-const url="https://rutas-monigotes-gigantes-gye.netlify.app/",txt="Mira la ruta de los monigotes gigantes de Guayaquil: 11 paradas con Google Maps y Waze.";
+const url="https://rutas-monigotes-gigantes-gye.netlify.app/",txt="Mira la ruta de los monigotes gigantes de Guayaquil: 12 paradas con Google Maps y Waze.";
 $("wa").href="https://wa.me/?text="+encodeURIComponent(txt+" "+url);
 document.querySelectorAll(".share").forEach(b=>b.onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:txt,url})}catch(e){}return}
 try{await navigator.clipboard.writeText(url);b.textContent="Enlace copiado"}catch(e){b.textContent="Usa el botón de WhatsApp"}setTimeout(()=>b.textContent="Compartir",2000)});
