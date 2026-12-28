@@ -1,5 +1,9 @@
 # Ruta de monigotes gigantes
 
-Web con 11 paradas de monigotes gigantes en Guayaquil, con enlaces a Google Maps y Waze y un planificador de ruta.
+Web con 11 paradas de monigotes gigantes en Guayaquil: Google Maps, Waze, mapa de calles, planificador desde tu ubicación y uso sin internet.
 
-Todo está en `index.html`; no necesita compilación. Netlify publica cada cambio que llega a la rama `main`.
+- `index.html`: toda la página. Las paradas están en la lista `S`.
+- `sw.js`: guarda la web en el teléfono. Si cambias algo en `vendor/` o el icono, sube la versión `V`.
+- `vendor/`: Leaflet y las tipografías, con sus licencias. El mapa usa datos de © OpenStreetMap.
+
+No necesita compilación. Netlify publica cada cambio que llega a la rama `main`.
