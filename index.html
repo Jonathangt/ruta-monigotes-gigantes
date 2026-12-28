@@ -123,7 +123,7 @@ footer{background:var(--street);color:#fff;padding-block:26px}
 <section class="blue"><div class="in"><h2>El recorrido</h2>
 <div id="real" role="region" aria-label="Mapa de calles con las 12 paradas"></div>
 <svg id="map" hidden role="group" aria-label="Croquis del recorrido con las 12 paradas"></svg>
-<p id="hint"></p><button class="b" id="all" style="background:none;color:#fff;border-color:#fff;margin-top:10px">Ver también Aliens, a 1,5 km</button>
+<p id="hint"></p><button class="b" id="all" style="background:none;color:#fff;border-color:#fff;margin-top:10px">Ver también Alien, a 1,5 km</button>
 <div class="mode"><p>Abre la ruta por tramos en Google Maps. Cada uno sale desde donde estés.</p><button class="b" id="walk" aria-pressed="true">A pie</button><button class="b" id="car" aria-pressed="false">En carro</button></div>
 <div class="legs" id="legs"></div></div></section>
 <section id="paradas"><div class="in"><div class="top"><h2>Las 12 paradas</h2><p id="count" aria-live="polite"></p></div><ol id="list"></ol></div></section>
@@ -131,7 +131,7 @@ footer{background:var(--street);color:#fff;padding-block:26px}
 <div class="cta"><a class="b" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="b share" style="background:none;color:#fff">Compartir</button></div></div></footer>
 <script src="/vendor/leaflet.js"></script>
 <script>{
-const S=[["Jurassic World y Encebollado Guayaco","Décima y Ayacucho","-2.193915","-79.907433",0,-1],["Avengers: Doomsday","Capitán Nájera y la 15","-2.194683","-79.912043",1,0],["Carlitos (Rugrats)","Febres Cordero, entre la 15 y la 16","-2.195449","-79.912760",0,1],["Castillo Koopa","20 y Capitán Nájera","-2.193653","-79.916025",0,-1],["El Coyote y el Correcaminos, Scary Movie","Capitán Nájera y la 16","-2.194450","-79.912924",-.75,.75],["Roblox","La 16, entre Capitán Nájera y Medardo Ángel Silva","-2.194081","-79.912821",-1,0],["American Gothic, Orko y Gollum","Medardo Ángel Silva, entre la 15 y la 16","-2.193835","-79.912267",1,0],["Street Fighter y Tasmania","16 y Huancavilca","-2.193419","-79.912633",-1,0],["Yoshi, Toy Story 5 y Cocardo","Ayacucho y la 16","-2.192821","-79.912467",1,0],["Jorgito el Guayaco","Pedro Pablo Gómez y la 16","-2.192147","-79.912265",-1,0],["Avatar, Ghost Rider y Wall-E","15 y Alcedo","-2.191650","-79.911138",1,0],["Aliens","Argentina y Tulcán","-2.205010","-79.900100",-1,0,"Fuera de la ruta oficial. Queda a 1,5 km de Jurassic World: mejor en carro."]];
+const S=[["Jurassic World y Encebollado Guayaco","Décima y Ayacucho","-2.193915","-79.907433",0,-1],["Avengers: Doomsday","Capitán Nájera y la 15","-2.194683","-79.912043",1,0],["Carlitos (Rugrats)","Febres Cordero, entre la 15 y la 16","-2.195449","-79.912760",0,1],["Castillo Koopa","20 y Capitán Nájera","-2.193653","-79.916025",0,-1],["El Coyote y el Correcaminos, Scary Movie","Capitán Nájera y la 16","-2.194450","-79.912924",-.75,.75],["Roblox","La 16, entre Capitán Nájera y Medardo Ángel Silva","-2.194081","-79.912821",-1,0],["American Gothic, Orko y Gollum","Medardo Ángel Silva, entre la 15 y la 16","-2.193835","-79.912267",1,0],["Street Fighter y Tasmania","16 y Huancavilca","-2.193419","-79.912633",-1,0],["Yoshi, Toy Story 5 y Cocardo","Ayacucho y la 16","-2.192821","-79.912467",1,0],["Jorgito el Guayaco","Pedro Pablo Gómez y la 16","-2.192147","-79.912265",-1,0],["Avatar, Ghost Rider y Wall-E","15 y Alcedo","-2.191650","-79.911138",1,0],["Casa de Alien","Argentina y Tulcán","-2.205010","-79.900100",-1,0,"Recorrido interior con figuras, sonido y movimiento de la saga Alien. Entrada: cerca de $1, lleva efectivo. Horario aproximado: 13:00 a 23:00, puede variar. Está fuera de la ruta oficial, a 1,5 km de Jurassic World: mejor en carro."]];
 // Orden inicial, el de la ruta oficial. No cambies el orden de S: las visitas guardadas dependen de él.
 const BASE=[0,10,9,8,7,6,1,2,4,5,3,11],X1=11;
 const $=i=>document.getElementById(i),ll=s=>s[2]+","+s[3],G="https://www.google.com/maps/dir/?api=1&destination=",T='target="_blank" rel="noopener"';
@@ -168,7 +168,7 @@ tl.on("tileload",()=>{got++;if(bad){bad=false;swap()}}).on("tileerror",()=>{if(!
 setTimeout(()=>{if(!got&&!bad){bad=true;swap()}},10000);
 line=L.polyline([],{color:"#d92332",weight:4,dashArray:"2 9"}).addTo(map);lay=L.layerGroup().addTo(map);
 addEventListener("online",()=>{bad=false;got=0;swap();tl.redraw()});addEventListener("offline",swap)}
-$("all").onclick=()=>{all=!all;$("all").textContent=all?"Acercar a las 11 de la ruta":"Ver también Aliens, a 1,5 km";fit()};
+$("all").onclick=()=>{all=!all;$("all").textContent=all?"Acercar a las 11 de la ruta":"Ver también Alien, a 1,5 km";fit()};
 const go=s=>`<a class="b g" ${T} href="${G+encodeURIComponent(ll(s))}&travelmode=${mode}">Maps</a><a class="b w" ${T} href="https://waze.com/ul?ll=${encodeURIComponent(ll(s))}&navigate=yes">Waze</a>`;
 const you=()=>{if(!map)return;const at=live||me,L1=left().map(i=>P[i]);line.setLatLngs(at&&L1.length&&dist(at,P[0])<5?[at,...L1]:L1);
 if(!at){meM?.remove();meM=null}else if(meM)meM.setLatLng(at);else meM=L.marker(at,{icon:L.divIcon({className:"yo",iconSize:[18,18]}),title:"Tú",zIndexOffset:-500,interactive:false}).addTo(map)};
